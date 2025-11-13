@@ -77,6 +77,7 @@ Once the server is running, you can access these OpenAI-compatible endpoints:
 - `GET /health` - Health check
 - `GET /status` - Model availability and status
 - `GET /v1/models` - List available models
+- `GET /v1/models/{model}` - Get specific model information
 - `POST /v1/chat/completions` - Chat completions (streaming and non-streaming)
 
 ### Example Usage
@@ -130,6 +131,7 @@ python3 test_server.py
 The test script will:
 - ✅ Check server health and connectivity
 - ✅ Verify model availability and status
+- ✅ Test listing and retrieving models
 - ✅ Test OpenAI SDK compatibility
 - ✅ Run multi-turn conversations
 - ✅ Test multilingual support (Chinese)

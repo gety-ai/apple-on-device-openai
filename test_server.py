@@ -66,6 +66,47 @@ def test_models_list():
         print(e) 
         return False
 
+def test_get_specific_model():
+    """Test getting a specific model by name"""
+    print("\n🔍 Testing get specific model endpoint...")
+
+    # Test 1: Valid model name
+    print("   Testing with valid model name 'apple-on-device'...")
+    try:
+        client = OpenAI(
+            base_url=API_BASE_URL,
+            api_key="dummy-key"
+        )
+
+        model = client.models.retrieve("apple-on-device")
+        print("   ✅ Valid model retrieved successfully")
+        print(f"      Model ID: {model.id}")
+        print(f"      Owned by: {model.owned_by}")
+        print(f"      Created: {model.created}")
+    except Exception as e:
+        print(f"   ❌ Failed to retrieve valid model: {e}")
+        return False
+
+    # Test 2: Invalid model name (should return 404)
+    print("   Testing with invalid model name 'gpt-4'...")
+    try:
+        client = OpenAI(
+            base_url=API_BASE_URL,
+            api_key="dummy-key"
+        )
+
+        model = client.models.retrieve("gpt-4")
+        print("   ❌ Should have returned 404 for invalid model")
+        return False
+    except Exception as e:
+        if "404" in str(e) or "not found" in str(e).lower():
+            print("   ✅ Correctly returned 404 for invalid model")
+        else:
+            print(f"   ⚠️  Got error but not 404: {e}")
+
+    print("✅ Get specific model tests passed")
+    return True
+
 def test_chat_completion_openai_sdk():
     """Test multi-turn chat completion using OpenAI SDK"""
     print("\n🔍 Testing multi-turn chat completion (OpenAI SDK)...")
@@ -171,7 +212,10 @@ def main():
     
     # Models list (using OpenAI SDK)
     test_models_list()
-    
+
+    # Test get specific model endpoint
+    test_get_specific_model()
+
     # If model is available, run chat tests (using OpenAI SDK)
     if model_available:
         print("\n" + "=" * 60)

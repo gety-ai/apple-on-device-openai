@@ -519,6 +519,8 @@ struct ContentView: View {
                             EndpointRow(
                                 method: "GET", path: "/v1/models", description: "List models")
                             EndpointRow(
+                                method: "GET", path: "/v1/models/{model}", description: "Get model info")
+                            EndpointRow(
                                 method: "POST", path: "/v1/chat/completions",
                                 description: "Chat completions")
                         }
