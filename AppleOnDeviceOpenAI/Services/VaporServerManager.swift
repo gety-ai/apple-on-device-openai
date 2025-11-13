@@ -130,6 +130,32 @@ class VaporServerManager: ObservableObject {
             )
         }
 
+        // Get specific model endpoint
+        v1.get("models", ":modelname") { req async throws -> ModelInfo in
+            guard let requestedModel = req.parameters.get("modelname") else {
+                throw Abort(.badRequest, reason: "Model name is required")
+            }
+
+            // Check if the requested model matches our model name
+            guard requestedModel == Self.modelName else {
+                throw Abort(.notFound, reason: "Model '\(requestedModel)' not found")
+            }
+
+            // Check if the model is available
+            let (available, reason) = await aiManager.isModelAvailable()
+            guard available else {
+                throw Abort(.notFound, reason: reason ?? "Model not available")
+            }
+
+            // Return the model info
+            return ModelInfo(
+                id: Self.modelName,
+                object: "model",
+                created: Int(Date().timeIntervalSince1970),
+                ownedBy: "apple-on-device-openai"
+            )
+        }
+
         // Chat completions endpoint (main endpoint)
         v1.post("chat", "completions") { req async throws -> Response in
             let chatRequest = try req.content.decode(ChatCompletionRequest.self)
